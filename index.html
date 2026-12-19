@@ -7,6 +7,32 @@
     <link rel="icon" href="/images/rj_logo.png">
     <link rel="stylesheet" href="/src/index.css">
     <!--metadata-->
+    <script>
+      // Only measure public production pages. Respect Global Privacy Control.
+      (() => {
+        if (location.hostname !== 'www.randjwindows.com' || navigator.globalPrivacyControl) return
+        if (!document.querySelector('link[rel=canonical]')) return
+
+        const id = 'G-ZVDDF7PYXP'
+        window.dataLayer = window.dataLayer || []
+        window.gtag = function () { window.dataLayer.push(arguments) }
+        window.gtag('js', new Date())
+        window.gtag('config', id, {
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+        })
+        const tag = document.createElement('script')
+        tag.async = true
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id
+        document.head.appendChild(tag)
+
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href]')
+          if (link?.protocol === 'tel:') window.gtag('event', 'phone_click')
+          if (link?.protocol === 'mailto:') window.gtag('event', 'email_click')
+        })
+      })()
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body><!--page--></body>
