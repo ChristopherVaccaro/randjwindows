@@ -1,73 +1,21 @@
-# React + TypeScript + Vite
+# R&J Window Company
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Five static pages built with React, TypeScript and Vite. React renders HTML during the build. Only the menu, photo slider and gallery controls run in the browser.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Use Node 22.12 or newer and run `npm ci`, then `npm run dev`. Use the URL Vite prints. Reload the page after editing a server-rendered component.
 
-## React Compiler
+- `npm run lint` checks TypeScript and React code.
+- `npm test` type-checks, builds and tests the production pages, sitemap, local links and compressed asset budget.
+- `npm run test:browser` tests the built pages at six widths, keyboard interactions, no-script navigation and axe accessibility rules. Run `npx playwright install chromium` once, or set `BROWSER_CHANNEL=chrome` to use installed Chrome.
+- `npm run preview` serves the latest build locally. Run the build or tests first.
+- For a local review without a server, run `npm run build:offline` and open `build/preview/index.html`. Publish only the standard `dist` output.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Editing and deployment
 
-## Expanding the ESLint configuration
+Edit business details, navigation and search metadata in `src/site.ts`. Register each route in `src/App.tsx` and update the route checks in `scripts/site.test.mjs`. Keep the five original public URLs stable. The photo gallery expects matching thumbnail and large JPEG files in `public/images/photogallery`.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+The build writes static HTML, a custom 404, robots.txt and sitemap.xml to `dist`. It publishes only referenced JPG and PNG images under /images. Other source artwork stays in the repository. Vercel uses clean URLs and caches the hashed CSS and JS for a year. Use `npm run build` with `dist` as the output directory and no catch-all SPA rewrite.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Before publishing, verify the license number and issuing authority with the business. The site does not include a tracking tag. The previous Universal Analytics ID was removed.

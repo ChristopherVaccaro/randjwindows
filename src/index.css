@@ -1,38 +1,171 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+* { box-sizing: border-box }
+:root {
+  --ink: #162c38;
+  --copy: #3c5058;
+  --red: #ac2428;
+  --paper: #f6f5ef;
+  --line: #d6dcd9;
+  --space: clamp(2.5rem, 5vw, 4.8rem);
+  font: 100%/1.6 Arial, Helvetica, sans-serif;
+  color: var(--copy);
+  background: white;
 }
-
-html {
-  scroll-behavior: smooth;
+body, figure, h1, h2, h3, p, form { margin: 0 }
+[hidden] { display: none !important }
+img { display: block; max-width: 100%; height: auto }
+svg { flex: none }
+a { color: var(--red); font-weight: 600; text-underline-offset: .22em }
+a:hover { text-decoration-thickness: 2px }
+a, button { touch-action: manipulation }
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+  font: inherit;
+  min-width: 44px;
+  min-height: 44px;
 }
-
-body {
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  line-height: 1.6;
-  color: #444;
-  background-color: #fff;
+button:hover { color: white; background: var(--ink) }
+:focus-visible { outline: 3px solid #0067c0; outline-offset: 4px; box-shadow: 0 0 0 4px white }
+main:focus { outline: 0 }
+.skip { position: absolute; top: -12rem; left: 1rem; background: white; padding: .8rem; z-index: 1 }
+.skip:focus { top: .5rem }
+.wrap { width: min(90%, 71rem); margin-inline: auto }
+.section { padding-block: var(--space) }
+.tint { background: var(--paper) }
+h1, h2, h3 { color: var(--ink); font: 500 2rem/1.12 Georgia, serif; letter-spacing: -.035em; text-wrap: balance }
+h1 { font-size: clamp(2.55rem, 5vw, 4.5rem); line-height: 1.03; margin-bottom: 1.25rem }
+h2 { font-size: clamp(1.85rem, 3vw, 2.6rem) }
+h3 { font-size: 1.65rem }
+p, li { font-size: 1.05rem; text-wrap: pretty }
+p + p, h2 + p, h3 + p { margin-top: .8rem }
+p + h2 { margin-top: 1.8rem }
+.eyebrow { color: var(--red); font-size: .8rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 700; margin-bottom: 1rem }
+.lead { font-size: clamp(1.12rem, 1.5vw, 1.28rem); max-width: 48ch }
+.button, .call, .strip a, .brand, .masthead, .strip .wrap, nav, .estimate .wrap, .controls, figcaption, .options span, .viewer {
+  display: flex;
+  align-items: center;
 }
+.hero .button { margin-top: 2rem }
+.button, .call { display: inline-flex; justify-content: center; gap: .65rem; min-height: 48px }
+.button { text-decoration: none; background: var(--red); color: white; padding: .9rem 1.3rem; border-radius: .4rem }
+.button:hover { background: #82191c }
+.button svg, .options svg { width: 19px }
+p + .button { margin-top: 1.6rem }
+.call { color: var(--ink); font-size: 1.075rem }
+.strip, footer { background: var(--ink); color: white }
+.strip .wrap, .masthead, .estimate .wrap, figcaption, .viewer { justify-content: space-between; gap: 1rem }
+.strip { font-size: .9rem }
+.strip a { gap: .5rem; min-height: 44px; color: white; text-decoration: none; white-space: nowrap }
+.strip a:hover { text-decoration: underline }
+header { border-bottom: 1px solid var(--line) }
+.masthead { min-height: 92px }
+.brand, .masthead nav a { text-decoration: none; color: var(--ink) }
+.brand { gap: .6rem }
+.brand img { width: 101px }
+.brand span { font: bold italic 1.16rem/1 Georgia, serif; text-transform: uppercase; max-width: 7em }
+.masthead nav { gap: clamp(1rem, 2.4vw, 2.1rem) }
+.masthead nav a { padding-block: .75rem; font-size: .97rem; border-bottom: 3px solid transparent }
+.masthead nav a:is(:hover, [aria-current]) { border-color: var(--red); color: var(--red) }
+#toggle { padding-inline: .75rem; border-radius: .35rem; font-weight: 600 }
+.hero, .split { display: grid; grid-template-columns: 1.06fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem) }
+.hero { padding-block: var(--space) }
+.hero h1 { font-size: clamp(2.75rem, 5.4vw, 4.95rem) }
+.slider, .photo { min-width: 0 }
+figure img, .options img, .pair img { width: 100%; object-fit: cover; border-radius: .55rem }
+figure img { aspect-ratio: 407 / 267; background: var(--paper) }
+figcaption { font-size: .94rem; line-height: 1.4; padding-top: .8rem; min-height: 3.6rem }
+.controls { flex: none; gap: .5rem }
+.options, .pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; margin: 1.8rem 0 }
+.options a { display: grid; grid-template-columns: 36% 1fr; background: white; border: 1px solid var(--line); color: var(--copy); border-radius: .6rem; overflow: hidden; text-decoration: none; font-weight: normal }
+.options a:hover, .pair a:hover { border-color: var(--red) }
+.options img { height: 100%; border-radius: 0 }
+.options div { padding: 1.4rem }
+.options p { font-size: 1rem; margin: .5rem 0 1rem }
+.options span { color: var(--red); font-weight: 700; gap: .5rem }
+.options a:hover span, .pair a:hover span { text-decoration: underline }
+.split h2, aside h2 { font-size: 1.95rem }
+aside { background: var(--paper); border-top: 4px solid var(--red); padding: clamp(1.35rem, 3.5vw, 3rem) }
+aside ul { padding-left: 1.2rem }
+aside li { padding: .25rem }
+aside li::marker { color: var(--red) }
+address { font-style: normal }
+.contact { display: grid; justify-items: start; margin-top: 1.6rem; gap: .6rem }
+.contact span a { display: inline-block; padding-block: .45rem }
+.pairs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2rem 1.6rem }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem }
+.pair a { color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: .45rem; overflow: hidden }
+.pair a + a { color: var(--red) }
+.pair img { aspect-ratio: 3 / 2; border-radius: 0 }
+.pair span { display: block; font-size: .93rem; padding: .5rem .7rem }
+dialog { width: min(94%, 34rem); border: 0; border-radius: .75rem; padding: 1rem; color: var(--ink) }
+dialog::backdrop { background: #08151bee }
+dialog form { text-align: right; margin-bottom: .6rem }
+dialog img { width: 100%; height: min(55dvh, 21rem); object-fit: contain; background: var(--paper) }
+.viewer { margin-top: .8rem; text-align: center; line-height: 1.4; font-size: .95rem }
+body:has(dialog[open]) { overflow: hidden }
+.estimate { background: #e6edeb; color: var(--copy) }
+.estimate .wrap { padding-block: 2.8rem; flex-wrap: wrap }
+.estimate h2 { font-size: clamp(1.8rem, 3vw, 2.3rem) }
+.estimate p { margin-top: .5rem }
+.bottom { display: grid; grid-template-columns: 1.6fr 1fr 1fr; padding-block: 3rem; gap: 1.6rem }
+.bottom strong { display: block; font: 1.55rem Georgia, serif; margin-bottom: .7rem }
+.bottom p, .copyright { color: #cfdbdc; font-size: .94rem; margin-block: 0 }
+.bottom :is(nav, address) { display: flex; align-items: start; flex-direction: column }
+.bottom a { color: white; font-weight: 400; padding: .28rem 0; text-decoration: none }
+.bottom a:hover { text-decoration: underline }
+.copyright { border-top: 1px solid #50616a; padding-block: 1.3rem }
 
-@layer components {
-  .btn-primary {
-    @apply bg-gradient-to-b from-gray-100 to-gray-300 text-gray-800 font-bold py-4 px-6 rounded-lg shadow-md border border-gray-400 hover:from-gray-200 hover:to-gray-400 transition-all duration-300;
-  }
-  
-  .btn-accent {
-    @apply bg-gray-700 text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-gray-800 transition-all duration-300;
-  }
-  
-  .nav-link {
-    @apply text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200;
-  }
-  
-  .section-title {
-    @apply text-3xl md:text-4xl font-bold text-gray-700 mb-6;
-  }
+@media (max-width: 65rem) {
+  .options a { grid-template-columns: 1fr }
+  .options img { height: auto; aspect-ratio: 2.1 }
+}
+/* Reserve the collapsed menu before the deferred script runs. */
+@media (max-width: 56rem) and (scripting: enabled) {
+  #toggle[hidden] { display: inline-flex !important }
+  #toggle[aria-expanded="false"] + nav { display: none }
+}
+@media (max-width: 56rem) {
+  .masthead { flex-wrap: wrap; padding-block: 1rem; min-height: 0 }
+  .masthead nav { width: 100%; flex-direction: column; gap: 0; align-items: stretch }
+  .masthead nav a { border-bottom-width: 1px; border-color: var(--line) }
+  .hero, .split { grid-template-columns: minmax(0, 1fr) }
+  .hero, .split, .gallery { max-width: 39rem }
+  .hero h1, h1 { font-size: clamp(2.55rem, 8vw, 3.8rem) }
+  .bottom { grid-template-columns: 1fr 1fr }
+  .bottom > div { grid-column: 1 / -1 }
+  .bottom a { padding-block: .6rem }
+}
+@media (max-width: 42rem) {
+  .wrap { width: 89% }
+  .strip { font-size: .78rem }
+  .strip .wrap { gap: .5rem }
+  .extended { display: none }
+  .strip a { gap: .3rem; font-size: .88rem }
+  .brand img { width: 78px }
+  .brand span { font-size: .92rem }
+  .options, .bottom { grid-template-columns: 1fr }
+  .bottom { padding-block: 2rem }
+  .hero .button { margin-top: 1.35rem }
+  .hero { gap: 1.4rem }
+  .options div { padding: 1.2rem }
+  .eyebrow { font-size: .73rem; letter-spacing: .1em }
+  .viewer, figcaption { font-size: .875rem; gap: .65rem }
+}
+@media (max-width: 30rem) {
+  .hero .button, .estimate .button { width: 100% }
+  figcaption { min-height: 4.6rem }
+}
+@media (max-width: 23rem) {
+  .brand img { width: 66px }
+  .brand span { font-size: .78rem }
+  .masthead { gap: .4rem }
+  h1, .hero h1 { font-size: 2.25rem }
+  .contact .call { font-size: 1rem }
 }
