@@ -3,6 +3,13 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/index.php", "destination": "/", "permanent": true },
+    { "source": "/About-RJ-Window-Company.php", "destination": "/about", "permanent": true },
+    { "source": "/RJ-Window-Bay-Bow-Installations.php", "destination": "/bay-bow-windows", "permanent": true },
+    { "source": "/RJ-Window-Casement-Installations.php", "destination": "/casement-windows", "permanent": true },
+    { "source": "/Contact-RJ-Window-Company.php", "destination": "/contact", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

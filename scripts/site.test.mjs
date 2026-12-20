@@ -36,6 +36,23 @@ for (const route of routes) {
   })
 }
 
+test('old PHP navigation links redirect permanently to their canonical pages', () => {
+  const { redirects } = JSON.parse(readFileSync('vercel.json', 'utf8'))
+  const legacy = {
+    '/index.php': '/',
+    '/About-RJ-Window-Company.php': '/about',
+    '/RJ-Window-Bay-Bow-Installations.php': '/bay-bow-windows',
+    '/RJ-Window-Casement-Installations.php': '/casement-windows',
+    '/Contact-RJ-Window-Company.php': '/contact',
+  }
+  for (const [source, destination] of Object.entries(legacy)) {
+    const rule = redirects.find(rule => rule.source === source)
+    assert.equal(rule?.permanent, true, source)
+    assert.equal(rule.destination, destination, source)
+    assert.ok(htmlFor(destination).includes('rel="canonical" href="' + origin + destination + '"'))
+  }
+})
+
 test('unique metadata, sitemap, robots and 404', () => {
   for (const pattern of [/<title>(.+?)<\/title>/, /name="description" content="([^"]+)"/]) {
     const values = routes.map(route => htmlFor(route).match(pattern)[1])
